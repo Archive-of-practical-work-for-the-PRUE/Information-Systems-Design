@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система автоматизации склада</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>Складская система</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" id="global-search" placeholder="Поиск по системе...">
+                <button class="search-btn">🔍</button>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#dashboard">Главная</a></li>
+                    <li><a href="#receiving">Приемка товара</a></li>
+                    <li><a href="#placement">Размещение товара</a></li>
+                    <li><a href="#picking">Комплектация заказов</a></li>
+                    <li><a href="#inventory">Инвентаризация</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <main class="container">
+                <section id="dashboard">
+            <h2>Панель управления</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Товаров на складе</h3>
+                    <p class="stat-number">12,487</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Заказов сегодня</h3>
+                    <p class="stat-number">142</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Ожидается поставка</h3>
+                    <p class="stat-number">24</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Расхождений</h3>
+                    <p class="stat-number">3</p>
+                </div>
+            </div>
+            
+            <!-- CRUD Forms Section -->
+            <div class="crud-section">
+                <h2>Управление данными</h2>
+                <div class="crud-tabs">
+                    <button class="tab-btn active" data-tab="products">Товары</button>
+                    <button class="tab-btn" data-tab="suppliers">Поставщики</button>
+                    <button class="tab-btn" data-tab="orders">Заказы</button>
+                    <button class="tab-btn" data-tab="inventory">Инвентаризация</button>
+                </div>
+                
+                <div class="tab-content active" id="products-tab">
+                    <div class="form-container">
+                        <h3>Добавить новый товар</h3>
+                        <form id="product-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-name">Наименование товара</label>
+                                    <input type="text" id="product-name" placeholder="Введите наименование">
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-code">Артикул</label>
+                                    <input type="text" id="product-code" placeholder="Введите артикул">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-category">Категория</label>
+                                    <select id="product-category">
+                                        <option value="electronics">Электроника</option>
+                                        <option value="appliances">Бытовая техника</option>
+                                        <option value="household">Хозтовары</option>
+                                        <option value="food">Продукты питания</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-quantity">Количество</label>
+                                    <input type="number" id="product-quantity" placeholder="Введите количество">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Добавить товар</button>
+                                <button type="reset" class="btn btn-secondary">Очистить</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-table-container">
+                        <h3>Список товаров</h3>
+                        <table class="crud-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Наименование</th>
+                                    <th>Артикул</th>
+                                    <th>Категория</th>
+                                    <th>Количество</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Смартфон Samsung Galaxy S25</td>
+                                    <td>SAM-S25-BLK</td>
+                                    <td>Электроника</td>
+                                    <td>42</td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Микроволновая печь LG MC-203</td>
+                                    <td>LG-MC203-WHT</td>
+                                    <td>Бытовая техника</td>
+                                    <td>18</td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Стиральный порошок "Чистота"</td>
+                                    <td>CHIST-POW-1KG</td>
+                                    <td>Хозтовары</td>
+                                    <td>76</td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Suppliers Tab -->
+                <div class="tab-content" id="suppliers-tab">
+                    <div class="form-container">
+                        <h3>Добавить нового поставщика</h3>
+                        <form id="supplier-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="supplier-name">Название компании</label>
+                                    <input type="text" id="supplier-name" placeholder="Введите название компании">
+                                </div>
+                                <div class="form-group">
+                                    <label for="supplier-contact">Контактное лицо</label>
+                                    <input type="text" id="supplier-contact" placeholder="Введите имя контактного лица">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="supplier-phone">Телефон</label>
+                                    <input type="tel" id="supplier-phone" placeholder="Введите телефон">
+                                </div>
+                                <div class="form-group">
+                                    <label for="supplier-email">Email</label>
+                                    <input type="email" id="supplier-email" placeholder="Введите email">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Добавить поставщика</button>
+                                <button type="reset" class="btn btn-secondary">Очистить</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-table-container">
+                        <h3>Список поставщиков</h3>
+                        <table class="crud-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название компании</th>
+                                    <th>Контактное лицо</th>
+                                    <th>Телефон</th>
+                                    <th>Email</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>ООО "ТехноПоставка"</td>
+                                    <td>Иванов Сергей Петрович</td>
+                                    <td>+7 (495) 123-45-67</td>
+                                    <td>info@technopostavka.ru</td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>АО "ЭлектроСбыт"</td>
+                                    <td>Петрова Анна Владимировна</td>
+                                    <td>+7 (495) 234-56-78</td>
+                                    <td>sales@electrosbyt.ru</td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>ИП Петров С.В.</td>
+                                    <td>Петров Сергей Владимирович</td>
+                                    <td>+7 (495) 345-67-89</td>
+                                    <td>petrovsv@ip.ru</td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Orders Tab -->
+                <div class="tab-content" id="orders-tab">
+                    <div class="form-container">
+                        <h3>Создать новый заказ</h3>
+                        <form id="order-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="order-customer">Клиент</label>
+                                    <input type="text" id="order-customer" placeholder="Введите имя клиента">
+                                </div>
+                                <div class="form-group">
+                                    <label for="order-product">Товар</label>
+                                    <select id="order-product">
+                                        <option value="1">Смартфон Samsung Galaxy S25</option>
+                                        <option value="2">Микроволновая печь LG MC-203</option>
+                                        <option value="3">Стиральный порошок "Чистота"</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="order-quantity">Количество</label>
+                                    <input type="number" id="order-quantity" placeholder="Введите количество" value="1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="order-status">Статус</label>
+                                    <select id="order-status">
+                                        <option value="new">Новый</option>
+                                        <option value="processing">В обработке</option>
+                                        <option value="ready">Готов к отправке</option>
+                                        <option value="shipped">Отправлен</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Создать заказ</button>
+                                <button type="reset" class="btn btn-secondary">Очистить</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-table-container">
+                        <h3>Список заказов</h3>
+                        <table class="crud-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Клиент</th>
+                                    <th>Товар</th>
+                                    <th>Количество</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1001</td>
+                                    <td>Иванов А.С.</td>
+                                    <td>Смартфон Samsung Galaxy S25</td>
+                                    <td>1</td>
+                                    <td><span class="status processing">В обработке</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1002</td>
+                                    <td>ООО "СтройИнструмент"</td>
+                                    <td>Микроволновая печь LG MC-203</td>
+                                    <td>2</td>
+                                    <td><span class="status ready">Готов к отправке</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1003</td>
+                                    <td>Петрова М.В.</td>
+                                    <td>Стиральный порошок "Чистота"</td>
+                                    <td>5</td>
+                                    <td><span class="status new">Новый</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Inventory Tab -->
+                <div class="tab-content" id="inventory-tab">
+                    <div class="form-container">
+                        <h3>Провести инвентаризацию</h3>
+                        <form id="inventory-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="inventory-date">Дата инвентаризации</label>
+                                    <input type="date" id="inventory-date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="inventory-zone">Зона склада</label>
+                                    <select id="inventory-zone">
+                                        <option value="A">Зона A (Электроника)</option>
+                                        <option value="B">Зона B (Бытовая техника)</option>
+                                        <option value="C">Зона C (Хозтовары)</option>
+                                        <option value="D">Зона D (Продукты питания)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="inventory-responsible">Ответственный</label>
+                                    <input type="text" id="inventory-responsible" placeholder="Введите имя ответственного">
+                                </div>
+                                <div class="form-group">
+                                    <label for="inventory-status">Статус</label>
+                                    <select id="inventory-status">
+                                        <option value="planned">Запланирована</option>
+                                        <option value="in-progress">В процессе</option>
+                                        <option value="completed">Завершена</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Начать инвентаризацию</button>
+                                <button type="reset" class="btn btn-secondary">Очистить</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-table-container">
+                        <h3>История инвентаризаций</h3>
+                        <table class="crud-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Дата</th>
+                                    <th>Зона склада</th>
+                                    <th>Ответственный</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>INV-2025-001</td>
+                                    <td>15.11.2025</td>
+                                    <td>Зона A</td>
+                                    <td>Сидоров И.П.</td>
+                                    <td><span class="status success">Завершена</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>INV-2025-002</td>
+                                    <td>16.11.2025</td>
+                                    <td>Зона B</td>
+                                    <td>Козлов А.С.</td>
+                                    <td><span class="status processing">В процессе</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>INV-2025-003</td>
+                                    <td>17.11.2025</td>
+                                    <td>Зона C</td>
+                                    <td>Морозов В.В.</td>
+                                    <td><span class="status warning">Запланирована</span></td>
+                                    <td>
+                                        <button class="btn btn-small btn-edit">✏️</button>
+                                        <button class="btn btn-small btn-delete">🗑️</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="receiving">
+            <h2>A1. Автоматизированная приемка товара</h2>
+            <div class="process-container">
+                <div class="process-flow">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Разгрузка товаров</h3>
+                            <p>Грузчик разгружает товары от поставщиков</p>
+                        </div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Сканирование</h3>
+                            <p>Кладовщик сканирует штрих-коды товаров</p>
+                        </div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Сверка с накладной</h3>
+                            <p>Система автоматически сверяет с накладной</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Создание данных</h3>
+                            <p>Система создает данные о принятом товаре</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Формирование актов</h3>
+                            <p>Система формирует электронные акты приемки</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="data-table">
+                    <h3>Последние поступления</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Номер накладной</th>
+                                <th>Поставщик</th>
+                                <th>Количество позиций</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>INV-2025-00147</td>
+                                <td>ООО "ТехноПоставка"</td>
+                                <td>42</td>
+                                <td class="status success">Принято</td>
+                            </tr>
+                            <tr>
+                                <td>INV-2025-00146</td>
+                                <td>АО "ЭлектроСбыт"</td>
+                                <td>18</td>
+                                <td class="status warning">Есть расхождения</td>
+                            </tr>
+                            <tr>
+                                <td>INV-2025-00145</td>
+                                <td>ИП Петров С.В.</td>
+                                <td>76</td>
+                                <td class="status success">Принято</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="placement">
+            <h2>A2. Умное размещение товара</h2>
+            <div class="process-container">
+                <div class="warehouse-map">
+                    <h3>Схема склада</h3>
+                    <div class="zones">
+                        <div class="zone zone-a">
+                            <h4>Зона A</h4>
+                            <p>Электроника</p>
+                            <div class="occupancy">
+                                <div class="bar" style="width: 65%"></div>
+                            </div>
+                            <span>65% занято</span>
+                        </div>
+                        <div class="zone zone-b">
+                            <h4>Зона B</h4>
+                            <p>Бытовая техника</p>
+                            <div class="occupancy">
+                                <div class="bar" style="width: 85%"></div>
+                            </div>
+                            <span>85% занято</span>
+                        </div>
+                        <div class="zone zone-c">
+                            <h4>Зона C</h4>
+                            <p>Хозтовары</p>
+                            <div class="occupancy">
+                                <div class="bar" style="width: 42%"></div>
+                            </div>
+                            <span>42% занято</span>
+                        </div>
+                        <div class="zone zone-d">
+                            <h4>Зона D</h4>
+                            <p>Продукты питания</p>
+                            <div class="occupancy">
+                                <div class="bar" style="width: 30%"></div>
+                            </div>
+                            <span>30% занято</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-placements">
+                    <h3>Недавние размещения</h3>
+                    <ul>
+                        <li>
+                            <strong>Смартфон Samsung Galaxy S25</strong>
+                            <span>Перемещен в Зону A, стеллаж 12, полка 3</span>
+                        </li>
+                        <li>
+                            <strong>Микроволновая печь LG MC-203</strong>
+                            <span>Перемещен в Зону B, стеллаж 5, полка 1</span>
+                        </li>
+                        <li>
+                            <strong>Стиральный порошок "Чистота"</strong>
+                            <span>Перемещен в Зону C, стеллаж 8, полка 2</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="picking">
+            <h2>A3. Автоматизированная комплектация заказов</h2>
+            <div class="process-container">
+                <div class="order-processing">
+                    <h3>Текущие заказы</h3>
+                    <div class="order-list">
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-id">#ORD-2025-7842</span>
+                                <span class="order-status processing">В обработке</span>
+                            </div>
+                            <div class="order-details">
+                                <p><strong>Клиент:</strong> Иванов А.С.</p>
+                                <p><strong>Состав заказа:</strong> Смартфон, чехол, защитное стекло</p>
+                                <p><strong>Маршрут сборки:</strong> Зона A → Зона A</p>
+                            </div>
+                        </div>
+                        
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-id">#ORD-2025-7841</span>
+                                <span class="order-status ready">Готов к отправке</span>
+                            </div>
+                            <div class="order-details">
+                                <p><strong>Клиент:</strong> ООО "СтройИнструмент"</p>
+                                <p><strong>Состав заказа:</strong> Дрель, перфоратор, набор сверл</p>
+                                <p><strong>Маршрут сборки:</strong> Зона B → Зона B → Зона B</p>
+                            </div>
+                        </div>
+                        
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-id">#ORD-2025-7840</span>
+                                <span class="order-status delayed">Задерживается</span>
+                            </div>
+                            <div class="order-details">
+                                <p><strong>Клиент:</strong> Петрова М.В.</p>
+                                <p><strong>Состав заказа:</strong> Телевизор, подставка, HDMI кабель</p>
+                                <p><strong>Маршрут сборки:</strong> Зона B → Зона C → Зона A</p>
+                                <p class="warning-text">Недостаточно товара: HDMI кабель (требуется 3 шт, в наличии 1 шт)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventory">
+            <h2>A4. Автоучет и инвентаризация</h2>
+            <div class="process-container">
+                <div class="inventory-process">
+                    <div class="process-steps">
+                        <div class="step-card">
+                            <h3>A41. Обработка заказа</h3>
+                            <p>Заказ проверен на комплектность и соответствие</p>
+                            <span class="status-badge success">Завершено</span>
+                        </div>
+                        
+                        <div class="step-card">
+                            <h3>A42. Формирование документов</h3>
+                            <p>Сформированы накладные и акты приемки-передачи</p>
+                            <span class="status-badge success">Завершено</span>
+                        </div>
+                        
+                        <div class="step-card">
+                            <h3>A43. Отправка данных</h3>
+                            <p>Данные переданы в службу доставки и клиенту</p>
+                            <span class="status-badge processing">В процессе</span>
+                        </div>
+                        
+                        <div class="step-card">
+                            <h3>A44. Создание накладных</h3>
+                            <p>Закрывающие документы создаются и архивируются</p>
+                            <span class="status-badge pending">Ожидает</span>
+                        </div>
+                    </div>
+                    
+                    <div class="documents-preview">
+                        <h3>Сформированные документы</h3>
+                        <div class="document-list">
+                            <div class="document-item">
+                                <div class="doc-icon">📄</div>
+                                <div class="doc-info">
+                                    <h4>Накладная №DL-2025-1487</h4>
+                                    <p>Заказ #ORD-2025-7841</p>
+                                    <span class="doc-status signed">Подписана ЭЦП</span>
+                                </div>
+                            </div>
+                            
+                            <div class="document-item">
+                                <div class="doc-icon">📋</div>
+                                <div class="doc-info">
+                                    <h4>Акт приемки-передачи №ACT-2025-394</h4>
+                                    <p>Заказ #ORD-2025-7841</p>
+                                    <span class="doc-status signed">Подписана ЭЦП</span>
+                                </div>
+                            </div>
+                            
+                            <div class="document-item">
+                                <div class="doc-icon">📦</div>
+                                <div class="doc-info">
+                                    <h4>Транспортная накладная №TR-2025-872</h4>
+                                    <p>Заказ #ORD-2025-7841</p>
+                                    <span class="doc-status sent">Отправлена</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Система управления складом. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
